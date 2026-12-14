@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-14T17:43:21.533779Z",
+  "_captured_run_id": "r_8076c95516254d35ba7e974382ab107c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.IMMUNESUPPORT has 5 observations and 3 variables.",
+    "There were 5 observations read from the data set WORK.IMMUNESUPPORT."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
