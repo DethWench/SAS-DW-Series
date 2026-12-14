@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_tablets_sort_print",
+  "source_file": "Getting Started with SAS ODA/tablets.sas",
+  "source_blob_sha": "3912e55d9d3936c81ddf15a7be687b336243ec66",
+  "source_commit": "cae5b818ba6f9160842b679788a5e37777dbe39c",
+  "notes": "a 5-row inline-datalines table sorted by Price and printed; script unmodified"
+}

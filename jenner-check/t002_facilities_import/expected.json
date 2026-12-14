@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-14T17:43:21.535345Z",
+  "_captured_run_id": "r_91354dbc7a894b32bbbfb4e66403ed79",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "30 rows created in WORK.IMPORT from REFFILE.",
+    "The data set MA.FACILITIES_SAS has 30 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

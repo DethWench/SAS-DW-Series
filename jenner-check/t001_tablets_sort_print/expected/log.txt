@@ -1,0 +1,35 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA immunesupport;
+4          	INFILE CARDS;
+5          	INPUT Brand Qty Price;
+6          	CARDS;
+12         ;
+13         RUN;
+
+NOTE: The data set WORK.IMMUNESUPPORT has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         PROC SORT;
+16         	by Price;
+17         PROC PRINT;
+NOTE: There were 5 observations read from the data set WORK.IMMUNESUPPORT.
+NOTE: The data set WORK.IMMUNESUPPORT has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.IMMUNESUPPORT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

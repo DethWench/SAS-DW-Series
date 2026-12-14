@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_facilities_import",
+  "source_file": "Getting Data into SAS ODA/Import challenge.sas",
+  "source_blob_sha": "efc5b34225dec870c909e78d20d897f7843cee9e",
+  "source_commit": "cae5b818ba6f9160842b679788a5e37777dbe39c",
+  "notes": "PROC IMPORT + PROC CONTENTS + DATA step INFILE read of Facilities.csv; only the two ODA file paths were redirected to ./input, a 30-row sample of the CSV is written by autoexec.sas, and no-op stand-ins define the ODA web_drop_table/web_open_table helpers"
+}

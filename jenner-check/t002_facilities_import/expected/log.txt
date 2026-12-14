@@ -1,0 +1,115 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* write the 30-row Facilities.csv sample next to the script */
+4          filename sample "./input/Facilities.csv";
+5          data _null_;
+6            file sample;
+7            put 'BedCt,AreaCd,Phone,PerDiem';
+8            put '123,781,7299370,13587';
+9            put '174,978,4750944,26332';
+10           put '54,508,6790144,16033';
+11           put '176,413,7892200,23939';
+12           put '142,508,9918600,25946';
+13           put '55,781,5955500,15246';
+14           put '94,978,9392196,17625';
+15           put '101,781,8482050,25564';
+16           put '64,781,6316120,28630';
+17           put '167,617,7695100,26947';
+18           put '135,978,5358700,14989';
+19           put '138,508,5836000,20782';
+20           put '123,978,7721704,22146';
+21           put '83,617,5222600,31999';
+22           put '22,781,4381116,26381';
+23           put '120,508,2261650,26770';
+24           put '77,978,3735697,17119';
+25           put '120,781,5855561,16135';
+26           put '169,508,5806800,23048';
+27           put '169,781,4388515,31656';
+28           put '164,508,7557300,27525';
+29           put '53,508,6519200,24753';
+30           put '96,508,3932368,12513';
+31           put '154,508,2349771,20352';
+32           put '152,508,3669933,24082';
+33           put '123,508,9981188,24925';
+34           put '73,508,9973358,19379';
+35           put '156,617,4891200,21387';
+36           put '32,781,4306000,13526';
+37           put '205,617,7381500,18958';
+38         run;
+NOTE: Writing to fileref sample (/tmp/work/r_91354dbc7a894b32bbbfb4e66403ed79/input/Facilities.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         /* SAS OnDemand for Academic provides these two helpers, which show a table in its web UI; no-op stand-ins here */
+41         %macro web_drop_table(dsn);
+42         %mend web_drop_table;
+43         %macro web_open_table(dsn);
+44         %mend web_open_table;
+45
+46         %web_drop_table(WORK.IMPORT);
+47
+48
+49         FILENAME REFFILE './input/Facilities.csv';
+50
+51         PROC IMPORT DATAFILE=REFFILE
+52         	DBMS=CSV
+53         	OUT=WORK.IMPORT;
+54         	GETNAMES=YES;
+55         RUN;
+30 rows created in WORK.IMPORT from REFFILE.
+NOTE: WORK.IMPORT data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         PROC CONTENTS DATA=WORK.IMPORT; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59
+60         %web_open_table(WORK.IMPORT);
+61
+62         LIBNAME MA "./input";
+NOTE: Libref MA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_91354dbc7a894b32bbbfb4e66403ed79/input
+63
+64         data MA.Facilities_SAS;
+65         %let _EFIERR_ = 0;
+66         infile './input/Facilities.csv' delimiter = ',' firstobs=2
+67         	MISSOVER DSD lrecl=32767;
+68         	informat 	BedCt 3.;
+69         	informat 	AreaCd 3.;
+70         	informat	Phone 7.;
+71         	informat	PerDiem 3.2;
+72         	format 	BedCt 3.;
+73         	format 	AreaCd 3.;
+74         	format	Phone 7.;
+75         	format	PerDiem 3.;
+76         input
+77         	BedCt
+78         	AreaCd
+79         	Phone
+80         	PerDiem
+81         ;
+82         if _ERROR_ then call symputx('_EFIERR_',1);
+83         run;
+NOTE: Reading from file './input/Facilities.csv' (input/Facilities.csv)
+
+NOTE: 30 records were read from the infile './input/Facilities.csv'.
+NOTE: The data set MA.FACILITIES_SAS has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
